@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOT AI PREDICT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b10;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:25px 5px}
+h1{color:#e5bd52;font-size:27px}
+.gold{color:#e5bd52}
+.card{background:#171a22;border:1px solid #b8953e;border-radius:14px;padding:18px;margin:18px 0}
+input{width:100%;padding:14px;margin:8px 0;background:#090b10;color:white;border:1px solid #555;border-radius:8px;font-size:16px}
+button{width:100%;padding:15px;background:#d4ad49;color:#101010;font-weight:bold;border:0;border-radius:9px;font-size:16px}
+.result{line-height:1.8;margin-top:15px}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<div class="gold">⚽ FOOTBALL INTELLIGENCE</div>
+<h1>FOOT AI PREDICT</h1>
+<p>Analyse mondiale du football</p>
+</header>
+
+<div class="card">
+<h2 class="gold">Analyse d'un match</h2>
+<input id="home" placeholder="Équipe à domicile">
+<input id="away" placeholder="Équipe à l'extérieur">
+<p>Force de l'équipe à domicile (1 à 10)</p>
+<input id="h" type="number" min="1" max="10" value="7">
+<p>Force de l'équipe extérieure (1 à 10)</p>
+<input id="a" type="number" min="1" max="10" value="6">
+<button onclick="analyse()">LANCER L'ANALYSE</button>
+<div id="result" class="result"></div>
+</div>
+
+<div class="card">
+<h3 class="gold">Nos fonctionnalités</h3>
+<p>🌍 Football mondial</p>
+<p>📊 Comparaison des équipes</p>
+<p>📈 Analyse des performances</p>
+<p>🏆 Historique des confrontations</p>
+</div>
+
+<p style="text-align:center;color:#aaa;font-size:12px">
+Version 1.0 · Analyse informative, non destinée aux paris.
+</p>
+
+<script>
+function analyse(){
+const home=document.getElementById('home').value;
+const away=document.getElementById('away').value;
+const h=Number(document.getElementById('h').value);
+const a=Number(document.getElementById('a').value);
+const r=document.getElementById('result');
+
+if(!home||!away||h<1||h>10||a<1||a>10){
+r.innerHTML="Veuillez remplir correctement les informations.";
+return;
+}
+let message=h>a?"Avantage statistique : "+home:
+h<a?"Avantage statistique : "+away:
+"Les deux équipes ont une force égale.";
+r.innerHTML="<h3 class='gold'>Résultat de l'analyse</h3>"+
+"<p>"+home+" : "+h+"/10</p>"+
+"<p>"+away+" : "+a+"/10</p>"+
+"<strong>"+message+"</strong>"+
+"<p><small>Analyse indicative basée uniquement sur les notes saisies. Ce n'est pas une prédiction fiable du résultat réel.</small></p>";
+}
+</script>
+</body>
+</html>
